@@ -18,7 +18,7 @@ import { STATE_NAMES, US_STATES } from '@/types'
 
 export function AnalyticsPage() {
   const { ready, runs, metrics } = useResearch()
-  if (!ready) return <div aria-busy="true" aria-label="Loading analytics" className="pt-12"><div className="h-3 w-20 bg-sunken" /><div className="mt-6 h-16 max-w-xl bg-sunken" /></div>
+  if (!ready) return <div aria-busy="true" aria-label="Loading analytics" className="space-y-4 pt-10"><div className="skeleton h-24 max-w-xl rounded-xl" /><div className="skeleton h-28 rounded-xl" /></div>
   if (!runs.length) {
     return (
       <div className="py-16">
@@ -37,14 +37,14 @@ export function AnalyticsPage() {
       <PageHeader eyebrow="Analytics" title="What the runs add up to" lead="Totals across every saved run. Casinos and offers are counted once, however many runs found them." />
       <Ledger
         items={[
-          { label: 'Runs', value: metrics.runCount },
-          { label: 'Casinos found', value: metrics.casinoCount },
+          { label: 'Runs', value: metrics.runCount, spark: metrics.trend.map((p) => p.found) },
+          { label: 'Casinos found', value: metrics.casinoCount, spark: metrics.trend.map((p) => p.cumulative) },
           { label: 'Offers tracked', value: metrics.offerCount },
-          { label: 'Better than yours', value: formatPercent(metrics.betterRate) },
+          { label: 'Better than yours', value: Math.round((metrics.betterRate ?? 0) * 100), format: (n) => `${Math.round(n)}%` },
         ]}
       />
 
-      <div className="mt-14 space-y-16">
+      <div className="mt-4 space-y-4 md:mt-5 md:space-y-5">
         <Section title="Discovery over time" note="Each run adds the casinos nobody found before it.">
           <ChartFrame
             title="Casinos found, running total"
@@ -55,7 +55,7 @@ export function AnalyticsPage() {
           </ChartFrame>
         </Section>
 
-        <div className="grid gap-16 lg:grid-cols-2 lg:gap-14">
+        <div className="grid grid-cols-1 gap-4 md:gap-5 lg:grid-cols-2">
           <Section title="By state">
             <ChartFrame
               title="Casinos found per state"
@@ -68,7 +68,7 @@ export function AnalyticsPage() {
               </ul>
             </ChartFrame>
           </Section>
-          <Section title="By offer type">
+          <Section title="By offer type" delay={80}>
             <ChartFrame
               title="Offers per family"
               description="Offer names are grouped into six families."

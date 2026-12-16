@@ -11,11 +11,11 @@ export function CasinoPanel({ run }: { run: RunRecord }) {
   const groups = casinosByState(run)
   if (!groups.length) return <div className="pt-5"><EmptyState title="Nothing missing" body="Every casino this run found is already in your database." /></div>
   return (
-    <div className="space-y-10 pt-6">
+    <div className="space-y-4 pt-5">
       {groups.map(({ state, items }) => (
-        <section key={state} aria-labelledby={`casinos-${state}`}>
-          <h3 id={`casinos-${state}`} className="flex items-baseline gap-3 border-b border-ink pb-2">
-            <span className="font-display text-2xl">{STATE_NAMES[state]}</span>
+        <section key={state} aria-labelledby={`casinos-${state}`} className="anim-rise card p-5 md:p-6">
+          <h3 id={`casinos-${state}`} className="flex items-baseline gap-3 border-b border-rule pb-3">
+            <span className="font-display text-xl">{STATE_NAMES[state]}</span>
             <StateTag state={state} />
             <span className="ml-auto text-sm text-mute">{plural(items.length, 'casino')}</span>
           </h3>

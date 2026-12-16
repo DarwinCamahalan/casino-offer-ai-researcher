@@ -1,23 +1,30 @@
 import Link from 'next/link'
 
-/** The mark: two offers side by side, the better one longer and highlighted. */
-export function BrandMark({ className = 'size-8' }: { className?: string }) {
+/**
+ * The mark: a casino chip (spotted rim, inner ring) seen through a magnifier handle,
+ * which is the product in one picture: researching casino promotions.
+ */
+export function BrandMark({ className = 'size-9' }: { className?: string }) {
   return (
-    <svg viewBox="0 0 32 32" className={className} aria-hidden>
-      <rect width="32" height="32" rx="6" className="fill-ink" />
-      <rect x="6" y="8" width="13" height="5" rx="1.5" className="fill-paper" opacity="0.55" />
-      <rect x="6" y="19" width="20" height="5" rx="1.5" style={{ fill: 'hsl(var(--mark))' }} />
+    <svg viewBox="0 0 48 48" fill="none" className={className} aria-hidden>
+      <rect width="48" height="48" rx="12" className="fill-[#0F1218] dark:fill-[#1B2029]" />
+      <circle cx="22" cy="22" r="13" stroke="#D5F23F" strokeWidth="3.6" strokeDasharray="6.4 3.81" transform="rotate(9.5 22 22)" />
+      <circle cx="22" cy="22" r="6.4" stroke="#fff" strokeWidth="2.6" />
+      <path d="M33.6 33.6l6.4 6.4" stroke="#D5F23F" strokeWidth="5" strokeLinecap="round" />
     </svg>
   )
 }
 
-export function Brand() {
+export function Brand({ compact = false }: { compact?: boolean }) {
   return (
-    <Link href="/" className="flex items-center gap-2.5" aria-label="Casino Offer AI Researcher, overview">
-      <BrandMark />
-      <span className="font-display text-[1.35rem] leading-none tracking-[-0.01em]">
-        Offer Researcher
-      </span>
+    <Link href="/" className="group flex items-center gap-3 rounded-lg" aria-label="Casino Offer AI Researcher, overview">
+      <BrandMark className="size-10 transition-transform duration-500 ease-out group-hover:rotate-[-8deg] group-hover:scale-105" />
+      {!compact && (
+        <span className="leading-tight">
+          <span className="block text-[15px] font-extrabold tracking-[-0.02em]">Offer Researcher</span>
+          <span className="block text-[11px] font-medium text-mute">Casino promotions, compared</span>
+        </span>
+      )}
     </Link>
   )
 }

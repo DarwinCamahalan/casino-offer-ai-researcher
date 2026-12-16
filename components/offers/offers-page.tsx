@@ -40,7 +40,7 @@ export function OffersPage() {
     <div>
       <PageHeader eyebrow="Offers" title="Every offer found" lead={ready ? `${plural(all.length, 'offer')} across ${plural(runs.length, 'run')}. The same casino and code appears once.` : undefined} />
 
-      <div className="space-y-3 border-t border-ink pt-5">
+      <div className="anim-rise card space-y-3 p-4 md:p-5" style={{ ['--d' as string]: '80ms' }}>
         <StateFilterPills value={state} onChange={setState} counts={counts} />
         <div className="grid gap-3 sm:grid-cols-[1fr_12rem_12rem]">
           <SearchField label="Search offers" value={query} onChange={setQuery} placeholder="Search casino, offer or promo code" />
@@ -50,7 +50,7 @@ export function OffersPage() {
       </div>
 
       <p role="status" className="sr-only">{shown.length} offers shown</p>
-      <div className="mt-6">
+      <div className="mt-4">
         {shown.length ? <OfferTable offers={shown} caption="Offers found across all runs" showVerified /> : <EmptyState title="No offers match" body="Try a different state or offer type, or clear the search." />}
       </div>
     </div>

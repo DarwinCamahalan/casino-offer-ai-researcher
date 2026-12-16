@@ -30,17 +30,17 @@ export function StatePicker({ selected, onToggle, onSelectAll, onClear, totals }
             <label
               key={state}
               className={cn(
-                'relative flex cursor-pointer items-start gap-4 rounded-md border bg-surface p-4 transition-colors has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ink',
-                on ? 'border-ink' : 'border-strong hover:border-ink',
+                'relative flex cursor-pointer items-start gap-4 rounded-xl border bg-surface p-4 transition-[border-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 active:scale-[0.99] has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-ink',
+                on ? 'border-ink shadow-card' : 'border-strong hover:border-ink',
               )}
             >
               <input type="checkbox" checked={on} onChange={() => onToggle(state)} className="peer sr-only" />
-              <span aria-hidden className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-sm border border-ink transition-colors" style={on ? { background: `hsl(${STATE_VAR[state]})`, borderColor: `hsl(${STATE_VAR[state]})` } : undefined}>
-                {on && <Check className="size-3.5 text-paper" strokeWidth={3} />}
+              <span aria-hidden className="mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-md border border-ink transition-colors duration-200" style={on ? { background: `hsl(${STATE_VAR[state]})`, borderColor: `hsl(${STATE_VAR[state]})` } : undefined}>
+                {on && <Check className="anim-pop size-3.5 text-paper" strokeWidth={3} />}
               </span>
               <span className="min-w-0">
                 <span className="flex items-baseline gap-2.5">
-                  <span className="font-display text-2xl leading-none">{STATE_NAMES[state]}</span>
+                  <span className="font-display text-[1.35rem] leading-none">{STATE_NAMES[state]}</span>
                   <span className="data-mono text-xs text-mute">{state}</span>
                 </span>
                 <span className="mt-1.5 block text-xs leading-snug text-mute">{regulator}</span>

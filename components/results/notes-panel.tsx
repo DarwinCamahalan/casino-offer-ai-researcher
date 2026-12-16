@@ -10,17 +10,17 @@ const DEFAULT_NOTES = [
 export function NotesPanel({ run }: { run: RunRecord }) {
   const notes = run.limitations.length ? run.limitations : DEFAULT_NOTES
   return (
-    <div className="grid gap-10 pt-6 md:grid-cols-2">
-      <section aria-labelledby="notes-title">
-        <h3 id="notes-title" className="font-display text-2xl">Limits of this run</h3>
+    <div className="grid gap-4 pt-5 md:grid-cols-2">
+      <section aria-labelledby="notes-title" className="anim-rise card p-5 md:p-6">
+        <h3 id="notes-title" className="font-display text-xl">Limits of this run</h3>
         <ul className="mt-4 space-y-3 text-sm leading-relaxed text-soft">
           {notes.map((n) => (
-            <li key={n} className="flex gap-3"><span aria-hidden className="mt-2 size-1.5 shrink-0 bg-ink" />{n}</li>
+            <li key={n} className="flex gap-3"><span aria-hidden className="mt-2 size-1.5 shrink-0 rounded-full bg-ink" />{n}</li>
           ))}
         </ul>
       </section>
-      <section aria-labelledby="meta-title">
-        <h3 id="meta-title" className="font-display text-2xl">Run details</h3>
+      <section aria-labelledby="meta-title" className="anim-rise card p-5 md:p-6" style={{ ['--d' as string]: '80ms' }}>
+        <h3 id="meta-title" className="font-display text-xl">Run details</h3>
         <dl className="mt-4 divide-y divide-rule text-sm">
           {[
             ['Run', `#${run.number}`],

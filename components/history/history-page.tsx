@@ -39,9 +39,9 @@ export function HistoryPage() {
           <Button variant="outline" onClick={() => loadSample(sampleHistory(), sampleResearched())}>Load sample runs</Button>
         </EmptyState>
       ) : (
-        <ol className="border-t border-ink" aria-label="Saved runs">
-          {[...runs].reverse().map((run) => (
-            <RunEntry key={run.id} run={run} latest={run.id === latest?.id} onDelete={setToDelete} />
+        <ol className="space-y-3" aria-label="Saved runs">
+          {[...runs].reverse().map((run, i) => (
+            <RunEntry key={run.id} run={run} latest={run.id === latest?.id} index={i} onDelete={setToDelete} />
           ))}
         </ol>
       )}

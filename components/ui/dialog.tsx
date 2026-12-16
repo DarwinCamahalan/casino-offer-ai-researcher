@@ -26,14 +26,14 @@ export function ConfirmDialog({ open, onOpenChange, title, description, confirmL
   return (
     <Dialog.Root open={open} onOpenChange={onOpenChange}>
       <Dialog.Portal>
-        <Dialog.Overlay className="anim-fade fixed inset-0 z-50 bg-ink/40" />
+        <Dialog.Overlay className="dlg-overlay fixed inset-0 z-50 bg-ink/40 backdrop-blur-[2px]" />
         <Dialog.Content
           onCloseAutoFocus={(event) => {
             event.preventDefault()
             opener.current?.focus()
           }}
-          className="anim-sheet fixed left-1/2 top-1/2 z-50 w-[calc(100vw-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 rounded-lg border border-strong bg-surface p-6 shadow-[0_24px_60px_-20px_hsl(var(--ink)/0.45)]">
-          <Dialog.Title className="font-display text-2xl leading-tight">{title}</Dialog.Title>
+          className="dlg-content fixed left-1/2 top-1/2 z-50 w-[calc(100vw-2rem)] max-w-md rounded-2xl border border-rule bg-surface p-6 shadow-[0_30px_80px_-24px_hsl(var(--ink)/0.5)]">
+          <Dialog.Title className="font-display text-xl leading-tight">{title}</Dialog.Title>
           <Dialog.Description className="mt-3 text-sm leading-relaxed text-soft">{description}</Dialog.Description>
           <div className="mt-6 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
             <Dialog.Close asChild>

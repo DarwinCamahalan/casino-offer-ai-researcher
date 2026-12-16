@@ -2,42 +2,47 @@ import Link from 'next/link'
 import { ArrowRight, Plus } from 'lucide-react'
 import { buttonStyles } from '@/components/ui/button'
 import { StateTag } from '@/components/ui/state-tag'
-import { formatDateTime, plural } from '@/lib/utils/format'
-import { cn } from '@/lib/utils'
+import { formatDate, formatTime, plural } from '@/lib/utils/format'
 import type { RunRecord } from '@/types'
 
 const Num = ({ children }: { children: React.ReactNode }) => (
-  <span className="whitespace-nowrap rounded-sm bg-mark px-2 text-on-mark">{children}</span>
+  <span className="highlight whitespace-nowrap rounded-lg px-2 py-0.5 [box-decoration-break:clone]">{children}</span>
 )
 
-/** The first thing on the page: one sentence that says what the latest run found. */
+/** The top card: one sentence saying what the latest run found, beside a solid panel naming the run. */
 export function Headline({ run }: { run: RunRecord }) {
   const better = run.comparisons.filter((c) => c.isBetter).length
   return (
-    <header className="pb-10 pt-8 md:pb-14 md:pt-14">
-      <p className="eyebrow">Overview</p>
-      <h1 className="mt-4 max-w-4xl font-display text-[2.6rem] leading-[1.08] tracking-[-0.01em] md:text-[4.1rem]">
-        The latest run found <Num>{plural(run.casinos.length, 'casino')}</Num> missing from your database and{' '}
-        <Num>{plural(better, 'offer')}</Num> that beat what you hold.
-      </h1>
-      <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm text-soft">
-        <span className="data-mono">Run {run.number}</span>
-        <span>{formatDateTime(run.timestamp)}</span>
-        <span className="flex items-center gap-3" aria-label={`States: ${run.states.join(', ')}`}>
-          {run.states.map((s) => (
-            <StateTag key={s} state={s} />
-          ))}
-        </span>
-        <span>{plural(run.comparisons.length, 'comparison')}</span>
+    <div className="anim-rise card grid overflow-hidden lg:grid-cols-[1fr_17rem]">
+      <div className="p-6 md:p-9">
+        <p className="eyebrow">Overview · latest run</p>
+        <h1 className="font-display mt-3 max-w-3xl text-[1.9rem] leading-[1.35] md:text-[2.5rem] md:leading-[1.3]">
+          Your database is missing <Num>{plural(run.casinos.length, 'casino')}</Num> and trails the market on <Num>{plural(better, 'offer')}</Num>.
+        </h1>
+        <div className="mt-7 flex flex-wrap gap-3">
+          <Link href="/research" className={buttonStyles({ variant: 'primary', size: 'lg' })}>
+            <Plus /> Start new research
+          </Link>
+          <Link href={`/results?run=${encodeURIComponent(run.id)}`} className={buttonStyles({ variant: 'outline', size: 'lg' })}>
+            Open these results <ArrowRight className="nudge" />
+          </Link>
+        </div>
       </div>
-      <div className="mt-8 flex flex-wrap gap-3">
-        <Link href="/research" className={cn(buttonStyles({ variant: 'primary', size: 'lg' }))}>
-          <Plus /> Start new research
-        </Link>
-        <Link href={`/results?run=${encodeURIComponent(run.id)}`} className={buttonStyles({ variant: 'outline', size: 'lg' })}>
-          Open these results <ArrowRight />
-        </Link>
+      <div className="flex flex-col justify-between gap-6 bg-mark p-6 text-on-mark md:p-9 lg:p-7">
+        <div>
+          <p className="font-mono text-[11px] font-medium uppercase tracking-eyebrow opacity-70">Latest run</p>
+          <p className="font-display mt-1 text-6xl leading-none">#{run.number}</p>
+        </div>
+        <div className="text-sm font-medium">
+          <p>{formatDate(run.timestamp)}</p>
+          <p className="opacity-70">{formatTime(run.timestamp)} · {plural(run.comparisons.length, 'comparison')}</p>
+          <p className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1" aria-label={`States: ${run.states.join(', ')}`}>
+            {run.states.map((s) => (
+              <span key={s} className="font-mono text-xs font-medium">{s}</span>
+            ))}
+          </p>
+        </div>
       </div>
-    </header>
+    </div>
   )
 }

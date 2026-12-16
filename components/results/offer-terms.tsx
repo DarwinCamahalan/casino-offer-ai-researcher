@@ -21,7 +21,7 @@ export function OfferTermsList({ terms, emphasis = false }: { terms: OfferTerms;
           {items.map(([label, value]) => (
             <div key={label}>
               <dt className="eyebrow !text-[10px]">{label}</dt>
-              <dd className={emphasis && label === 'Bonus' ? 'mt-1 font-display text-3xl leading-none' : 'mt-1 data-mono text-sm'}>{value}</dd>
+              <dd className={emphasis && label === 'Bonus' ? 'mt-1 font-display text-[1.7rem] leading-none' : 'mt-1 data-mono text-sm'}>{value}</dd>
             </div>
           ))}
         </dl>

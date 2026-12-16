@@ -29,8 +29,8 @@ export function ComparisonPanel({ items }: { items: ComparisonRecord[] }) {
             onClick={() => setBetterOnly((v) => !v)}
             className="inline-flex h-10 items-center gap-3 rounded text-sm font-medium"
           >
-            <span aria-hidden className={cn('relative h-5 w-9 rounded-full border border-ink transition-colors', betterOnly ? 'bg-ink' : 'bg-surface')}>
-              <span className={cn('absolute top-0.5 size-3.5 rounded-full transition-all', betterOnly ? 'left-[1.15rem] bg-mark' : 'left-0.5 bg-ink')} />
+            <span aria-hidden className={cn('relative h-5 w-9 rounded-full border border-ink transition-colors duration-300', betterOnly ? 'bg-ink' : 'bg-surface')}>
+              <span className={cn('absolute top-0.5 size-3.5 rounded-full transition-all duration-300 ease-out', betterOnly ? 'left-[1.15rem] bg-mark' : 'left-0.5 bg-ink')} />
             </span>
             Better than yours only <span className="data-mono text-xs text-mute">{betterCount}</span>
           </button>
@@ -39,7 +39,7 @@ export function ComparisonPanel({ items }: { items: ComparisonRecord[] }) {
       </div>
       <p role="status" className="sr-only">{shown.length} comparisons shown</p>
       {shown.length ? (
-        <div className="border-t border-ink">{shown.map((item) => <ComparisonRow key={item.id} item={item} />)}</div>
+        <div className="space-y-3">{shown.map((item, i) => <ComparisonRow key={item.id} item={item} index={i} />)}</div>
       ) : (
         <EmptyState title="No comparisons match" body="Try another state, switch off the better-only filter, or clear the search." />
       )}

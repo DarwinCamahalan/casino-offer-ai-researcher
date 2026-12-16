@@ -25,7 +25,7 @@ export function ResultsPage() {
   const { ready, runs, latest } = useResearch()
   const [tab, setTab] = useState<TabId>('comparisons')
 
-  if (!ready) return <div aria-busy="true" aria-label="Loading results" className="pt-12"><div className="h-3 w-20 bg-sunken" /><div className="mt-6 h-16 max-w-xl bg-sunken" /></div>
+  if (!ready) return <div aria-busy="true" aria-label="Loading results" className="space-y-4 pt-10"><div className="skeleton h-24 max-w-xl rounded-xl" /><div className="skeleton h-28 rounded-xl" /></div>
 
   const wanted = params.get('run')
   const run = (wanted && runs.find((r) => r.id === wanted)) || latest
@@ -79,7 +79,7 @@ export function ResultsPage() {
         ]}
       />
 
-      <div className="mt-10">
+      <div className="mt-6 md:mt-8">
         <Tabs tabs={tabs} value={tab} onChange={setTab} label="Result sections" idPrefix="results" />
         <div role="tabpanel" id={`results-panel-${tab}`} aria-labelledby={`results-tab-${tab}`} tabIndex={0}>
           <h2 className="sr-only">{tabs.find((t) => t.id === tab)?.label}</h2>

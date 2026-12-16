@@ -13,13 +13,13 @@ const Figure = ({ value, label }: { value: number; label: string }) => (
 )
 
 /** One run on the timeline. The dot on the rail marks the latest. */
-export function RunEntry({ run, latest, onDelete }: { run: RunRecord; latest: boolean; onDelete: (run: RunRecord) => void }) {
+export function RunEntry({ run, latest, index, onDelete }: { run: RunRecord; latest: boolean; index: number; onDelete: (run: RunRecord) => void }) {
   return (
-    <li className="relative grid gap-x-6 gap-y-3 border-b border-rule py-6 md:grid-cols-[9.5rem_1fr_auto]">
+    <li className="anim-rise card grid gap-x-6 gap-y-3 p-5 transition-[transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:shadow-lift md:grid-cols-[9.5rem_1fr_auto] md:p-6" style={{ ['--d' as string]: `${Math.min(index, 8) * 55}ms` }}>
       <div>
         <p className="data-mono flex items-center gap-2 text-sm">
           Run {run.number}
-          {latest && <span className="rounded-sm bg-mark px-1.5 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wide text-on-mark">Latest</span>}
+          {latest && <span className="rounded-full bg-mark px-2 py-0.5 font-mono text-[10px] font-medium uppercase tracking-wide text-on-mark">Latest</span>}
         </p>
         <p className="mt-1 text-sm text-soft">{formatDate(run.timestamp)}</p>
         <p className="text-xs text-mute">{formatTime(run.timestamp)} · {formatDuration(run.durationMs)}</p>

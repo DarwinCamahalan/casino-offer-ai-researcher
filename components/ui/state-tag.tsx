@@ -6,7 +6,7 @@ import { STATE_NAMES, type USState } from '@/types'
 export function StateTag({ state, full = false, className }: { state: USState; full?: boolean; className?: string }) {
   return (
     <span className={cn('inline-flex items-center gap-1.5 font-mono text-xs font-medium text-ink', className)}>
-      <span aria-hidden className="size-2 shrink-0 rounded-[2px]" style={{ background: `hsl(${STATE_VAR[state]})` }} />
+      <span aria-hidden className="size-2 shrink-0 rounded-full" style={{ background: `hsl(${STATE_VAR[state]})` }} />
       {full ? STATE_NAMES[state] : state}
     </span>
   )

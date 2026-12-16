@@ -13,10 +13,10 @@ export function CopyCode({ code, className }: { code: string; className?: string
       type="button"
       onClick={() => copy(code)}
       aria-label={done ? `Copied code ${code}` : `Copy promo code ${code}`}
-      className={cn('inline-flex items-center gap-2 rounded-sm border border-dashed border-strong bg-surface px-2 py-1 font-mono text-xs font-medium text-ink transition-colors hover:border-ink', className)}
+      className={cn('inline-flex items-center gap-2 rounded-lg border border-dashed border-strong bg-surface px-2.5 py-1.5 font-mono text-xs font-medium text-ink transition-colors hover:border-ink', className)}
     >
       {code}
-      {done ? <Check aria-hidden className="size-3.5 text-better" /> : <Copy aria-hidden className="size-3.5 text-mute" />}
+      {done ? <Check aria-hidden className="anim-pop size-3.5 text-better" /> : <Copy aria-hidden className="size-3.5 text-mute" />}
       <span role="status" className="sr-only">{done ? 'Copied' : ''}</span>
     </button>
   )

@@ -1,6 +1,7 @@
 'use client'
 
 import { useElementWidth } from '@/lib/hooks/use-element-width'
+import { useEntered } from '@/lib/hooks/use-entered'
 import type { TrendPoint } from '@/types'
 
 const HEIGHT = 200
@@ -9,6 +10,7 @@ const PAD = { top: 10, right: 8, bottom: 28, left: 28 }
 /** Per run: comparisons made (light) and how many of them were better than what you hold (dark). */
 export function RunColumns({ points }: { points: TrendPoint[] }) {
   const { ref, width } = useElementWidth<HTMLDivElement>()
+  const entered = useEntered()
   const innerW = Math.max(40, width - PAD.left - PAD.right)
   const innerH = HEIGHT - PAD.top - PAD.bottom
   const niceMax = Math.max(10, Math.ceil(Math.max(...points.map((p) => p.comparisons), 1) / 10) * 10)
@@ -32,8 +34,10 @@ export function RunColumns({ points }: { points: TrendPoint[] }) {
           const cx = PAD.left + slot * i + slot / 2
           return (
             <g key={p.run}>
-              <rect x={cx - barW / 2} y={y(p.comparisons)} width={barW} height={y(0) - y(p.comparisons)} fill="hsl(var(--strong))" opacity="0.55" />
-              <rect x={cx - barW / 2} y={y(p.better)} width={barW} height={y(0) - y(p.better)} fill="hsl(var(--ink))" />
+              <g style={{ transformBox: 'fill-box', transformOrigin: 'bottom', transform: entered ? 'scaleY(1)' : 'scaleY(0)', transition: `transform 800ms cubic-bezier(0.22,1,0.36,1) ${i * 35}ms` }}>
+                <rect x={cx - barW / 2} y={y(p.comparisons)} width={barW} height={y(0) - y(p.comparisons)} rx="2" fill="hsl(var(--strong))" opacity="0.55" />
+                <rect x={cx - barW / 2} y={y(p.better)} width={barW} height={y(0) - y(p.better)} rx="2" fill="hsl(var(--ink))" />
+              </g>
               {(i % labelEvery === 0 || i === points.length - 1) && (
                 <text x={cx} y={HEIGHT - 8} textAnchor="middle" className="fill-mute font-mono text-[10px]">
                   {p.run}

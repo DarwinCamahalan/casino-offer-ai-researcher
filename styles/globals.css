@@ -4,73 +4,73 @@
 
 /*
  * Design tokens. Colours are HSL triplets so Tailwind can apply opacity.
- * Light is warm paper with ink text; dark is a green-black ink with paper text.
- * Every text/background pair below was checked for WCAG AA (4.5:1) contrast.
+ * Light is a cool grey canvas with white cards; dark is a blue-black canvas with raised cards.
+ * Every text and background pair was checked for WCAG AA (4.5:1) with axe-core in both themes.
  */
 @layer base {
   :root {
-    --paper: 43 30% 95%;
-    --surface: 45 45% 98.5%;
-    --sunken: 42 22% 91%;
-    --ink: 160 14% 9%;
-    --soft: 160 6% 28%;
-    --mute: 60 3% 38%;
-    --rule: 42 18% 84%;
-    --strong: 40 10% 62%;
-    --mark: 66 88% 64%;
-    --on-mark: 160 14% 9%;
-    --better: 152 62% 24%;
-    --better-bg: 148 38% 89%;
-    --fresh: 214 62% 36%;
-    --fresh-bg: 214 55% 92%;
+    --paper: 220 16% 95.5%;
+    --surface: 0 0% 100%;
+    --sunken: 220 16% 92%;
+    --ink: 224 28% 10%;
+    --soft: 224 10% 30%;
+    --mute: 224 7% 40%;
+    --rule: 220 14% 88%;
+    --strong: 220 10% 68%;
+    --mark: 68 90% 60%;
+    --on-mark: 224 28% 10%;
+    --better: 152 64% 24%;
+    --better-bg: 148 42% 90%;
+    --fresh: 218 70% 40%;
+    --fresh-bg: 218 80% 94%;
     --warn: 28 82% 30%;
-    --warn-bg: 38 90% 88%;
+    --warn-bg: 38 90% 89%;
     --danger: 6 68% 38%;
-    --danger-bg: 8 70% 93%;
-    --nj: 217 52% 36%;
-    --mi: 34 80% 31%;
-    --pa: 172 62% 25%;
-    --wv: 10 62% 40%;
+    --danger-bg: 8 70% 94%;
+    --nj: 217 60% 42%;
+    --mi: 34 84% 32%;
+    --pa: 172 66% 26%;
+    --wv: 10 66% 42%;
     color-scheme: light;
   }
 
   .dark {
-    --paper: 150 9% 7%;
-    --surface: 150 8% 10%;
-    --sunken: 150 8% 5%;
-    --ink: 45 22% 92%;
-    --soft: 45 10% 74%;
-    --mute: 45 7% 62%;
-    --rule: 150 6% 18%;
-    --strong: 150 6% 34%;
-    --mark: 66 86% 58%;
-    --on-mark: 160 14% 9%;
-    --better: 150 52% 62%;
+    --paper: 225 18% 6.5%;
+    --surface: 225 15% 10%;
+    --sunken: 225 16% 14%;
+    --ink: 220 20% 94%;
+    --soft: 220 10% 76%;
+    --mute: 220 8% 64%;
+    --rule: 225 11% 18%;
+    --strong: 225 9% 36%;
+    --mark: 68 88% 58%;
+    --on-mark: 224 28% 10%;
+    --better: 150 54% 62%;
     --better-bg: 150 40% 14%;
-    --fresh: 212 80% 72%;
-    --fresh-bg: 214 45% 16%;
+    --fresh: 212 84% 74%;
+    --fresh-bg: 214 45% 17%;
     --warn: 38 88% 62%;
     --warn-bg: 34 55% 15%;
     --danger: 8 82% 72%;
     --danger-bg: 8 45% 16%;
-    --nj: 214 78% 70%;
-    --mi: 38 85% 62%;
-    --pa: 168 52% 56%;
-    --wv: 14 82% 68%;
+    --nj: 214 80% 72%;
+    --mi: 38 88% 62%;
+    --pa: 168 54% 58%;
+    --wv: 14 84% 70%;
     color-scheme: dark;
   }
 
   * { @apply border-rule; }
-  html { -webkit-text-size-adjust: 100%; scroll-padding-top: 5rem; }
+  html { -webkit-text-size-adjust: 100%; scroll-padding-top: 1.5rem; }
   body {
-    @apply bg-paper text-ink font-sans antialiased;
-    font-feature-settings: 'ss01', 'tnum';
+    @apply bg-paper font-sans text-ink antialiased;
+    font-feature-settings: 'tnum';
   }
   ::selection { background: hsl(var(--mark)); color: hsl(var(--on-mark)); }
   :focus-visible {
     outline: 2px solid hsl(var(--ink));
     outline-offset: 2px;
-    border-radius: 3px;
+    border-radius: 8px;
   }
   h1, h2, h3 { text-wrap: balance; }
   p { text-wrap: pretty; }
@@ -78,10 +78,10 @@
 
 @layer components {
   .eyebrow { @apply font-mono text-[11px] font-medium uppercase tracking-eyebrow text-mute; }
-  .figure { @apply font-display tabular-nums leading-none; }
-  .rule-top { @apply border-t border-ink; }
-  .hairline { @apply border-b border-rule; }
+  /* Headlines and big figures share the sans family at a heavier weight. */
+  .font-display { font-weight: 700; letter-spacing: -0.02em; }
   .data-mono { @apply font-mono text-[13px] tabular-nums; }
+  .card { @apply rounded-xl border bg-surface shadow-card; }
 }
 
 @layer utilities {
@@ -89,19 +89,61 @@
   .no-scrollbar::-webkit-scrollbar { display: none; }
 }
 
-/* Dialog motion: short and removed entirely for people who ask for less motion. */
-@keyframes sheet-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+/* ---------- Motion ----------
+ * Everything below is removed for people who ask for less motion (see the media query at the end). */
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
 @keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes pop { 0% { transform: scale(0.6); opacity: 0; } 70% { transform: scale(1.12); } 100% { transform: scale(1); opacity: 1; } }
+@keyframes sheet-in { from { opacity: 0; transform: translate(-50%, -48%) scale(0.97); } to { opacity: 1; transform: translate(-50%, -50%) scale(1); } }
+@keyframes sheet-out { from { opacity: 1; transform: translate(-50%, -50%) scale(1); } to { opacity: 0; transform: translate(-50%, -48%) scale(0.97); } }
+@keyframes fade-out { from { opacity: 1; } to { opacity: 0; } }
+@keyframes shimmer { from { background-position: 200% 0; } to { background-position: -200% 0; } }
 @keyframes tick { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
-.anim-sheet { animation: sheet-in 160ms ease-out; }
-.anim-fade { animation: fade-in 160ms ease-out; }
+@keyframes wipe { from { background-size: 0% 100%; } to { background-size: 100% 100%; } }
+@keyframes grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes sweep { from { transform: translateX(-100%); } to { transform: translateX(260%); } }
+
+.anim-page { animation: rise 420ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+.anim-rise { animation: rise 560ms cubic-bezier(0.22, 1, 0.36, 1) both; animation-delay: var(--d, 0ms); }
+.anim-fade { animation: fade-in 220ms ease-out both; }
+.anim-pop { animation: pop 320ms cubic-bezier(0.22, 1, 0.36, 1) both; }
 .anim-tick { animation: tick 1.2s ease-in-out infinite; }
+.anim-sweep::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 40%;
+  background: linear-gradient(90deg, transparent, hsl(var(--paper) / 0.55), transparent);
+  animation: sweep 1.4s ease-in-out infinite;
+}
+.skeleton {
+  background: linear-gradient(90deg, hsl(var(--sunken)) 30%, hsl(var(--rule)) 50%, hsl(var(--sunken)) 70%) 0 0 / 300% 100%;
+  animation: shimmer 1.8s linear infinite;
+}
+.highlight {
+  background-image: linear-gradient(hsl(var(--mark)), hsl(var(--mark)));
+  background-repeat: no-repeat;
+  background-size: 100% 100%;
+  animation: wipe 700ms cubic-bezier(0.22, 1, 0.36, 1) 350ms both;
+  color: hsl(var(--on-mark));
+}
+/* Scroll reveal: hidden until the element comes into view. */
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity 600ms cubic-bezier(0.22, 1, 0.36, 1), transform 600ms cubic-bezier(0.22, 1, 0.36, 1); transition-delay: var(--d, 0ms); }
+.reveal[data-shown='true'] { opacity: 1; transform: none; }
+/* Radix dialog states */
+[data-state='open'].dlg-content { animation: sheet-in 220ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+[data-state='closed'].dlg-content { animation: sheet-out 160ms ease-in both; }
+[data-state='open'].dlg-overlay { animation: fade-in 200ms ease-out both; }
+[data-state='closed'].dlg-overlay { animation: fade-out 160ms ease-in both; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.001ms !important;
+    animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.001ms !important;
+    transition-delay: 0ms !important;
     scroll-behavior: auto !important;
   }
+  .reveal { opacity: 1; transform: none; }
 }

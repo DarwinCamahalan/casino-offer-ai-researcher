@@ -34,7 +34,7 @@ export function ResearchPage() {
       />
 
       {run.status === 'failed' && (
-        <div role="alert" className="mb-8 flex items-start gap-3 border border-danger bg-danger-bg p-4 text-sm text-danger">
+        <div role="alert" className="anim-pop mb-6 flex items-start gap-3 rounded-xl border border-danger bg-danger-bg p-4 text-sm text-danger">
           <AlertTriangle aria-hidden className="mt-0.5 size-4 shrink-0" />
           <div className="flex-1">
             <p className="font-medium">The run did not finish.</p>
@@ -49,9 +49,9 @@ export function ResearchPage() {
           e.preventDefault()
           if (!form.problem) run.start(form.request)
         }}
-        className="grid gap-12 lg:grid-cols-[1fr_21rem] lg:gap-16"
+        className="grid gap-5 lg:grid-cols-[1fr_21rem]"
       >
-        <div className="space-y-12">
+        <div className="space-y-5">
           <Section title="1. Where to look" note="One run can cover several states.">
             <StatePicker
               selected={form.states}
@@ -61,7 +61,7 @@ export function ResearchPage() {
               totals={metrics.byState}
             />
           </Section>
-          <Section title="2. What to look for">
+          <Section title="2. What to look for" delay={80}>
             <ScopeOptions
               options={[
                 { id: 'casinos', title: 'Casinos missing from your database', detail: 'Check each regulator for licensed casinos you do not track yet.', checked: form.discoverCasinos, onChange: form.setDiscoverCasinos },
@@ -69,7 +69,7 @@ export function ResearchPage() {
               ]}
             />
           </Section>
-          <Section title="3. What it remembers">
+          <Section title="3. What it remembers" delay={160}>
             <MemoryPanel researched={researched} runs={runs.length} />
           </Section>
         </div>

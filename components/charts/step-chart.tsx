@@ -1,6 +1,7 @@
 'use client'
 
 import { useElementWidth } from '@/lib/hooks/use-element-width'
+import { useEntered } from '@/lib/hooks/use-entered'
 import type { TrendPoint } from '@/types'
 
 const HEIGHT = 240
@@ -9,6 +10,7 @@ const PAD = { top: 12, right: 12, bottom: 28, left: 36 }
 /** Running total of casinos found, drawn as a stepped line: it only ever rises when a run finds something new. */
 export function StepChart({ points }: { points: TrendPoint[] }) {
   const { ref, width } = useElementWidth<HTMLDivElement>()
+  const entered = useEntered()
   const innerW = Math.max(40, width - PAD.left - PAD.right)
   const innerH = HEIGHT - PAD.top - PAD.bottom
   const maxValue = Math.max(10, ...points.map((p) => p.cumulative))
@@ -33,8 +35,8 @@ export function StepChart({ points }: { points: TrendPoint[] }) {
             </text>
           </g>
         ))}
-        <path d={area} fill="hsl(var(--mark))" opacity="0.35" />
-        <path d={path} fill="none" stroke="hsl(var(--ink))" strokeWidth="2" strokeLinejoin="round" />
+        <path d={area} fill="hsl(var(--mark))" style={{ opacity: entered ? 0.4 : 0, transition: 'opacity 900ms ease-out 700ms' }} />
+        <path d={path} fill="none" stroke="hsl(var(--ink))" strokeWidth="2.25" strokeLinejoin="round" pathLength={1} strokeDasharray={1} strokeDashoffset={entered ? 0 : 1} style={{ transition: 'stroke-dashoffset 1600ms cubic-bezier(0.22,1,0.36,1) 150ms' }} />
         {points.map((p, i) =>
           i % labelEvery === 0 || i === points.length - 1 ? (
             <text key={p.run} x={x(i)} y={HEIGHT - 8} textAnchor="middle" className="fill-mute font-mono text-[10px]">
@@ -43,8 +45,8 @@ export function StepChart({ points }: { points: TrendPoint[] }) {
           ) : null,
         )}
         {last && (
-          <g>
-            <circle cx={x(points.length - 1)} cy={y(last.cumulative)} r="4.5" fill="hsl(var(--ink))" />
+          <g style={{ opacity: entered ? 1 : 0, transition: 'opacity 400ms ease-out 1500ms' }}>
+            <circle cx={x(points.length - 1)} cy={y(last.cumulative)} r="5" fill="hsl(var(--mark))" stroke="hsl(var(--ink))" strokeWidth="2" />
             <text x={x(points.length - 1) - 10} y={y(last.cumulative) - 10} textAnchor="end" className="fill-ink font-mono text-[11px] font-medium">
               {last.cumulative} casinos
             </text>

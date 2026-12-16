@@ -7,7 +7,7 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
-        display: ['var(--font-display)', 'Georgia', 'serif'],
+        display: ['var(--font-sans)', 'system-ui', 'sans-serif'],
         sans: ['var(--font-sans)', 'system-ui', 'sans-serif'],
         mono: ['var(--font-mono)', 'ui-monospace', 'monospace'],
       },
@@ -35,8 +35,13 @@ module.exports = {
         pa: token('pa'),
         wv: token('wv'),
       },
-      borderRadius: { sm: '3px', DEFAULT: '5px', md: '6px', lg: '10px' },
-      maxWidth: { page: '1200px' },
+      borderRadius: { sm: '6px', DEFAULT: '10px', md: '12px', lg: '16px', xl: '20px', '2xl': '24px' },
+      boxShadow: {
+        card: '0 1px 2px hsl(var(--ink) / 0.04), 0 8px 24px -12px hsl(var(--ink) / 0.10)',
+        lift: '0 2px 4px hsl(var(--ink) / 0.05), 0 18px 36px -14px hsl(var(--ink) / 0.22)',
+      },
+      transitionTimingFunction: { out: 'cubic-bezier(0.22, 1, 0.36, 1)' },
+      maxWidth: { page: '1240px' },
       letterSpacing: { eyebrow: '0.14em' },
     },
   },

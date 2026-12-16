@@ -1,7 +1,7 @@
 import { Search } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
-const control = 'h-10 w-full rounded border border-strong bg-surface px-3 text-sm text-ink placeholder:text-mute focus-visible:border-ink'
+const control = 'h-10 w-full rounded-xl border border-rule bg-surface px-3 text-sm text-ink transition-[border-color,box-shadow] duration-200 placeholder:text-mute hover:border-strong focus-visible:border-ink'
 
 export function SearchField({ label, value, onChange, placeholder, className }: { label: string; value: string; onChange: (value: string) => void; placeholder?: string; className?: string }) {
   return (

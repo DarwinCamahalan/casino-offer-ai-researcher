@@ -11,7 +11,7 @@ const TONES = {
 
 export function Chip({ tone = 'neutral', className, children }: { tone?: keyof typeof TONES; className?: string; children: React.ReactNode }) {
   return (
-    <span className={cn('inline-flex items-center gap-1 rounded-sm px-1.5 py-0.5 font-mono text-[11px] font-medium uppercase tracking-wide', TONES[tone], className)}>
+    <span className={cn('inline-flex items-center gap-1 rounded-full px-2 py-0.5 font-mono text-[11px] font-medium uppercase tracking-wide', TONES[tone], className)}>
       {children}
     </span>
   )
