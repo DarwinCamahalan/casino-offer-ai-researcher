@@ -11,33 +11,76 @@
 
 ## Screenshots
 
-<div align="center">
-  <table>
-    <tr>
-      <td width="33%">
-        <img width="1140" height="1480" alt="Dashboard Analytics" src="https://github.com/user-attachments/assets/04302703-695e-41c3-94d9-e21ffb6ac5cd" />
-      </td>
-      <td width="33%">
-        <img width="1140" height="966" alt="Research Configuration" src="https://github.com/user-attachments/assets/be946bd9-d3ff-48ac-b77d-0e8ae3a82650" />
-      </td>
-      <td width="33%">
-        <img width="1140" height="835" alt="Research Progress" src="https://github.com/user-attachments/assets/e508d66c-eea7-4963-a172-49d939393d82" />
-      </td>
-    </tr>
-    <tr>
-      <td width="33%">
-        <img width="567" height="307" alt="Results Section Navigation" src="https://github.com/user-attachments/assets/6a2c79a2-0776-4f16-a450-dcad91baa931" />
-      </td>
-      <td width="33%">
-        <img width="567" height="307" alt="Export Options" src="https://github.com/user-attachments/assets/53c64b3b-6af8-41f1-b187-e6b5150399fe" />
-      </td>
-      <td width="33%">
-        <img width="1140" height="735" alt="Results Display" src="https://github.com/user-attachments/assets/5537c9ef-40b2-45f9-b6a3-d508cfeb0ac8" />
-      </td>
-    </tr>
-  </table>
-</div>
+Taken from the demo build in December 2026. Its runs are simulated from a sample dataset rather
+than researched live, and every screen says so.
 
+### Overview
+
+What the latest run found: how many casinos the database is missing, how far the offers trail the
+market, and what coverage looks like state by state.
+
+![Overview](docs/screenshots/overview.jpg)
+
+The biggest gains that run turned up, and the mix of offer types behind them.
+
+![Biggest gains and offer mix](docs/screenshots/overview-gains.jpg)
+
+The same screen in the dark theme.
+
+![Overview, dark theme](docs/screenshots/overview-dark.jpg)
+
+### Running a research pass
+
+Pick the states and what to look for.
+
+![Setting up a run](docs/screenshots/research.jpg)
+
+The agent works through the regulators and the casino pages, a step at a time, and the run can be
+cancelled.
+
+![A run in progress](docs/screenshots/research-running.jpg)
+
+### Results
+
+Each comparison puts what you hold beside what the agent found, with the offer that is better
+marked.
+
+![Comparisons](docs/screenshots/results.jpg)
+
+The offers in the run that are not in your database at all.
+
+![New offers](docs/screenshots/new-offers.jpg)
+
+Licensed casinos the regulator lists and the database does not, grouped by state.
+
+![Missing casinos](docs/screenshots/missing-casinos.jpg)
+
+### Offers
+
+Every offer found across every run, each casino and code once, with its bonus, match, wagering
+and promo code.
+
+![Every offer found](docs/screenshots/offers.jpg)
+
+Searched.
+
+![Offers, searched](docs/screenshots/offers-search.jpg)
+
+### Analytics
+
+What the runs add up to over time.
+
+![Analytics](docs/screenshots/analytics.jpg)
+
+Whether research pays off, and which offer families each state actually runs.
+
+![Analytics, heatmap](docs/screenshots/analytics-heatmap.jpg)
+
+### History
+
+Every run saved in the browser, openable in full.
+
+![History](docs/screenshots/history.jpg)
 
 ---
 
