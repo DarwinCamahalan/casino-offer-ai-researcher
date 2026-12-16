@@ -1,0 +1,87 @@
+'use client'
+
+import { AlertTriangle } from 'lucide-react'
+import { Button } from '@/components/ui/button'
+import { PageHeader } from '@/components/ui/page-header'
+import { Section } from '@/components/ui/section'
+import { useResearch } from '@/lib/hooks/use-research'
+import { useResearchForm } from '@/lib/hooks/use-research-form'
+import { useResearchedCount } from '@/lib/hooks/use-researched-count'
+import { useRunResearch } from '@/lib/hooks/use-run-research'
+import { US_STATES } from '@/types'
+import { MemoryPanel } from './memory-panel'
+import { RunSheet } from './run-sheet'
+import { RunView } from './run-view'
+import { ScopeOptions } from './scope-options'
+import { StatePicker } from './state-picker'
+
+export function ResearchPage() {
+  const form = useResearchForm()
+  const { runs, metrics } = useResearch()
+  const researched = useResearchedCount()
+  const run = useRunResearch()
+
+  if (run.status === 'running' && run.request) {
+    return <RunView request={run.request} onCancel={run.cancel} />
+  }
+
+  return (
+    <div>
+      <PageHeader
+        eyebrow="Research"
+        title="Set up a run"
+        lead="Choose where to look and what to look for. The agent checks the regulators and casino pages, then compares what it finds with what you already hold."
+      />
+
+      {run.status === 'failed' && (
+        <div role="alert" className="mb-8 flex items-start gap-3 border border-danger bg-danger-bg p-4 text-sm text-danger">
+          <AlertTriangle aria-hidden className="mt-0.5 size-4 shrink-0" />
+          <div className="flex-1">
+            <p className="font-medium">The run did not finish.</p>
+            <p className="mt-0.5">{run.error}</p>
+          </div>
+          <Button size="sm" variant="outline" onClick={run.dismissError}>Dismiss</Button>
+        </div>
+      )}
+
+      <form
+        onSubmit={(e) => {
+          e.preventDefault()
+          if (!form.problem) run.start(form.request)
+        }}
+        className="grid gap-12 lg:grid-cols-[1fr_21rem] lg:gap-16"
+      >
+        <div className="space-y-12">
+          <Section title="1. Where to look" note="One run can cover several states.">
+            <StatePicker
+              selected={form.states}
+              onToggle={form.toggleState}
+              onSelectAll={() => form.setStates(US_STATES)}
+              onClear={() => form.setStates([])}
+              totals={metrics.byState}
+            />
+          </Section>
+          <Section title="2. What to look for">
+            <ScopeOptions
+              options={[
+                { id: 'casinos', title: 'Casinos missing from your database', detail: 'Check each regulator for licensed casinos you do not track yet.', checked: form.discoverCasinos, onChange: form.setDiscoverCasinos },
+                { id: 'offers', title: 'Offers and how they compare', detail: 'Collect current promotions and flag the ones that beat what you hold.', checked: form.researchOffers, onChange: form.setResearchOffers },
+              ]}
+            />
+          </Section>
+          <Section title="3. What it remembers">
+            <MemoryPanel researched={researched} runs={runs.length} />
+          </Section>
+        </div>
+        <RunSheet
+          states={form.states}
+          discoverCasinos={form.discoverCasinos}
+          researchOffers={form.researchOffers}
+          skipped={researched}
+          problem={form.problem}
+          onStart={() => !form.problem && run.start(form.request)}
+        />
+      </form>
+    </div>
+  )
+}

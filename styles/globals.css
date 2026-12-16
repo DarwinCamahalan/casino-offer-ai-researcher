@@ -2,138 +2,106 @@
 @tailwind components;
 @tailwind utilities;
 
+/*
+ * Design tokens. Colours are HSL triplets so Tailwind can apply opacity.
+ * Light is warm paper with ink text; dark is a green-black ink with paper text.
+ * Every text/background pair below was checked for WCAG AA (4.5:1) contrast.
+ */
 @layer base {
   :root {
-    /* Light Mode Colors */
-    --background: 0 0% 100%;
-    --foreground: 240 10% 3.9%;
-    --card: 0 0% 100%;
-    --card-foreground: 240 10% 3.9%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 240 10% 3.9%;
-    --primary: 262 83% 58%;
-    --primary-foreground: 0 0% 98%;
-    --secondary: 240 4.8% 95.9%;
-    --secondary-foreground: 240 5.9% 10%;
-    --muted: 240 4.8% 95.9%;
-    --muted-foreground: 240 3.8% 46.1%;
-    --accent: 240 4.8% 95.9%;
-    --accent-foreground: 240 5.9% 10%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 240 5.9% 90%;
-    --input: 240 5.9% 90%;
-    --ring: 262 83% 58%;
-    --chart-1: 262 83% 58%;
-    --chart-2: 333 71% 51%;
-    --chart-3: 206 100% 50%;
-    --chart-4: 142 71% 45%;
-    --chart-5: 45 93% 47%;
-    --radius: 0.75rem;
-    --sidebar-background: 0 0% 98%;
-    --sidebar-foreground: 240 5.3% 26.1%;
+    --paper: 43 30% 95%;
+    --surface: 45 45% 98.5%;
+    --sunken: 42 22% 91%;
+    --ink: 160 14% 9%;
+    --soft: 160 6% 28%;
+    --mute: 60 3% 38%;
+    --rule: 42 18% 84%;
+    --strong: 40 10% 62%;
+    --mark: 66 88% 64%;
+    --on-mark: 160 14% 9%;
+    --better: 152 62% 24%;
+    --better-bg: 148 38% 89%;
+    --fresh: 214 62% 36%;
+    --fresh-bg: 214 55% 92%;
+    --warn: 28 82% 30%;
+    --warn-bg: 38 90% 88%;
+    --danger: 6 68% 38%;
+    --danger-bg: 8 70% 93%;
+    --nj: 217 52% 36%;
+    --mi: 34 80% 31%;
+    --pa: 172 62% 25%;
+    --wv: 10 62% 40%;
+    color-scheme: light;
   }
-  
+
   .dark {
-    /* Dark Mode Colors - Enhanced gradient theme */
-    --background: 240 10% 3.9%;
-    --foreground: 0 0% 98%;
-    --card: 240 10% 7%;
-    --card-foreground: 0 0% 98%;
-    --popover: 240 10% 7%;
-    --popover-foreground: 0 0% 98%;
-    --primary: 262 83% 58%;
-    --primary-foreground: 0 0% 98%;
-    --secondary: 240 3.7% 15.9%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 240 3.7% 15.9%;
-    --muted-foreground: 240 5% 64.9%;
-    --accent: 240 3.7% 15.9%;
-    --accent-foreground: 0 0% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 240 3.7% 15.9%;
-    --input: 240 3.7% 15.9%;
-    --ring: 262 83% 58%;
-    --chart-1: 262 83% 58%;
-    --chart-2: 333 71% 51%;
-    --chart-3: 206 100% 50%;
-    --chart-4: 142 71% 45%;
-    --chart-5: 45 93% 47%;
-    --sidebar-background: 240 10% 7%;
-    --sidebar-foreground: 0 0% 98%;
+    --paper: 150 9% 7%;
+    --surface: 150 8% 10%;
+    --sunken: 150 8% 5%;
+    --ink: 45 22% 92%;
+    --soft: 45 10% 74%;
+    --mute: 45 7% 62%;
+    --rule: 150 6% 18%;
+    --strong: 150 6% 34%;
+    --mark: 66 86% 58%;
+    --on-mark: 160 14% 9%;
+    --better: 150 52% 62%;
+    --better-bg: 150 40% 14%;
+    --fresh: 212 80% 72%;
+    --fresh-bg: 214 45% 16%;
+    --warn: 38 88% 62%;
+    --warn-bg: 34 55% 15%;
+    --danger: 8 82% 72%;
+    --danger-bg: 8 45% 16%;
+    --nj: 214 78% 70%;
+    --mi: 38 85% 62%;
+    --pa: 168 52% 56%;
+    --wv: 14 82% 68%;
+    color-scheme: dark;
   }
-}
 
-
-
-@layer base {
-  * {
-    @apply border-border;
-  }
+  * { @apply border-rule; }
+  html { -webkit-text-size-adjust: 100%; scroll-padding-top: 5rem; }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-paper text-ink font-sans antialiased;
+    font-feature-settings: 'ss01', 'tnum';
   }
-}
-
-/* Smooth transitions for theme switching */
-* {
-  transition: background-color 0.3s ease, border-color 0.3s ease, color 0.3s ease;
-}
-
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 12px;
-}
-
-::-webkit-scrollbar-track {
-  @apply bg-background;
-}
-
-::-webkit-scrollbar-thumb {
-  @apply bg-primary/20 rounded-lg;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  @apply bg-primary/40;
-}
-
-/* Gradient backgrounds for dark mode */
-.dark .gradient-dark-bg {
-  background: linear-gradient(135deg, #1a0b2e 0%, #2d1b69 50%, #1a0b2e 100%);
-}
-
-.gradient-dark-bg {
-  background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 50%, #f8f9fa 100%);
-}
-
-/* Chart animations */
-.echarts-container {
-  @apply transition-all duration-300;
-}
-
-/* Card hover effects */
-.card-hover {
-  @apply transition-all duration-300 hover:shadow-xl hover:scale-[1.02];
-}
-
-/* Hide scrollbar but keep functionality */
-.scrollbar-hide {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-}
-
-.scrollbar-hide::-webkit-scrollbar {
-  display: none;
-}
-
-/* Responsive utilities */
-@media (max-width: 768px) {
-  .sidebar-responsive {
-    transform: translateX(-100%);
+  ::selection { background: hsl(var(--mark)); color: hsl(var(--on-mark)); }
+  :focus-visible {
+    outline: 2px solid hsl(var(--ink));
+    outline-offset: 2px;
+    border-radius: 3px;
   }
-  
-  .sidebar-responsive.open {
-    transform: translateX(0);
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+}
+
+@layer components {
+  .eyebrow { @apply font-mono text-[11px] font-medium uppercase tracking-eyebrow text-mute; }
+  .figure { @apply font-display tabular-nums leading-none; }
+  .rule-top { @apply border-t border-ink; }
+  .hairline { @apply border-b border-rule; }
+  .data-mono { @apply font-mono text-[13px] tabular-nums; }
+}
+
+@layer utilities {
+  .no-scrollbar { scrollbar-width: none; }
+  .no-scrollbar::-webkit-scrollbar { display: none; }
+}
+
+/* Dialog motion: short and removed entirely for people who ask for less motion. */
+@keyframes sheet-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes tick { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+.anim-sheet { animation: sheet-in 160ms ease-out; }
+.anim-fade { animation: fade-in 160ms ease-out; }
+.anim-tick { animation: tick 1.2s ease-in-out infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
   }
 }
