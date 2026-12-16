@@ -4,7 +4,7 @@
 
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { ResearchRequest, US_STATES, USState, STATE_NAMES } from '@/types'
 import { Button } from '@/components/ui/button'
@@ -36,16 +36,21 @@ const ResearchForm = ({ onStartResearch, isLoading }: Props) => {
   const [showMockDataModal, setShowMockDataModal] = useState(false)
   const [pendingRequest, setPendingRequest] = useState<ResearchRequest | null>(null)
 
-  // Load researched casinos count on mount
-  useState(() => {
-    if (typeof window !== 'undefined') {
+  // Load researched casinos count on mount. This has to be an effect: a
+  // useState initialiser runs during render, so the count was read from
+  // localStorage while the browser was still hydrating the server markup,
+  // and the extra block it reveals had no counterpart in that markup.
+  useEffect(() => {
+    try {
       const stored = localStorage.getItem('researched_casinos')
       if (stored) {
         const casinos = JSON.parse(stored)
-        setResearchedCount(casinos.length)
+        setResearchedCount(Array.isArray(casinos) ? casinos.length : 0)
       }
+    } catch (error) {
+      console.error('Failed to read researched casinos:', error)
     }
-  })
+  }, [])
 
   const handleStateToggle = (state: USState) => {
     setSelectedStates((prev) =>

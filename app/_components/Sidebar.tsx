@@ -300,7 +300,7 @@ const Sidebar = () => {
       {/* Footer Info */}
       <div className="p-4 border-t border-border">
         <p className="text-muted-foreground text-xs text-center">
-          © 2025 Darwin Camahalan
+          {mounted ? `© ${new Date().getFullYear()} Darwin Camahalan` : '© Darwin Camahalan'}
         </p>
       </div>
     </>

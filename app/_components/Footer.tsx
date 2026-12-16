@@ -4,6 +4,7 @@
 
 'use client'
 
+import { useEffect, useState } from 'react'
 import Link from 'next/link'
 import { motion } from 'framer-motion'
 import { Mail, Phone, Linkedin, Github, Heart, ExternalLink, Zap } from 'lucide-react'
@@ -11,8 +12,16 @@ import { Separator } from '@/components/ui/separator'
 import { useDataAvailability } from '@/lib/hooks/useDataAvailability'
 
 const Footer = () => {
-  const currentYear = new Date().getFullYear()
+  // These pages are statically prerendered, so reading the year during render
+  // bakes the build year into the HTML while the browser computes the real one.
+  // Reading it after mount keeps the first client render identical to the
+  // server markup and still shows the correct year on an old build.
+  const [currentYear, setCurrentYear] = useState<number | null>(null)
   const { hasData } = useDataAvailability()
+
+  useEffect(() => {
+    setCurrentYear(new Date().getFullYear())
+  }, [])
 
   const contactLinks = [
     {
@@ -149,7 +158,11 @@ const Footer = () => {
             whileInView={{ opacity: 1 }}
             className="flex items-center gap-2 text-muted-foreground text-xs md:text-sm"
           >
-            <span>© {currentYear} Darwin Camahalan. All rights reserved.</span>
+            <span>
+              {currentYear
+                ? `© ${currentYear} Darwin Camahalan. All rights reserved.`
+                : '© Darwin Camahalan. All rights reserved.'}
+            </span>
           </motion.div>
           
 
