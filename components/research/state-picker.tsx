@@ -21,7 +21,7 @@ export function StatePicker({ selected, onToggle, onSelectAll, onClear, totals }
         <button type="button" onClick={onSelectAll} disabled={allSelected} className="rounded font-medium underline underline-offset-4 hover:text-soft disabled:no-underline disabled:opacity-45">Select all</button>
         <button type="button" onClick={onClear} disabled={selected.length === 0} className="rounded font-medium underline underline-offset-4 hover:text-soft disabled:no-underline disabled:opacity-45">Clear</button>
       </div>
-      <div className="grid gap-3 sm:grid-cols-2">
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
         {US_STATES.map((state) => {
           const on = selected.includes(state)
           const tracked = totals.find((t) => t.state === state)?.casinos ?? 0

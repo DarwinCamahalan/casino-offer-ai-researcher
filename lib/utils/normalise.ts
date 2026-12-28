@@ -149,6 +149,8 @@ export function normaliseRun(stored: StoredRun, id: string, order: number): RunR
     limitations: stored.limitations ?? [],
     durationMs: stored.executionTime ?? 0,
     apiCalls: stored.apiCallsMade ?? 0,
+    mode: stored.mode ?? 'demo',
+    cached: stored.cached ?? false,
   }
 }
 

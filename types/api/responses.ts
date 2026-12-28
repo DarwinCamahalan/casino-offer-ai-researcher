@@ -47,6 +47,8 @@ export interface ResearchRequest {
   force_refresh?: boolean
   exclude_casino_websites?: string[] // Previously researched casino websites to exclude
   historical_offers?: PromotionalOffer[] // Historical offers from previous research for comparison
+  mode?: 'auto' | 'demo' | 'live' // auto: live when OPENAI_API_KEY is set, otherwise demo
+  use_cache?: boolean // Serve an identical run that finished in the last 10 minutes
 }
 
 export interface ErrorResponse {
