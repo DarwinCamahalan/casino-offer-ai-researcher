@@ -1,6 +1,7 @@
 'use client'
 
 import Link from 'next/link'
+import { ModeNote } from './mode-note'
 import { usePathname } from 'next/navigation'
 import { Plus } from 'lucide-react'
 import { NAV_ITEMS } from '@/lib/constants'
@@ -51,10 +52,7 @@ export function Sidebar() {
         </ul>
       </nav>
 
-      <div className="rounded-xl bg-sunken p-4 text-xs leading-relaxed text-soft">
-        <p className="font-semibold text-ink">Demo build</p>
-        <p className="mt-1">Runs are simulated from a sample dataset. Offers are not live; verify them at the source.</p>
-      </div>
+      <ModeNote />
       <div className="mt-4 flex items-center justify-between px-1">
         <p className="text-[11px] text-mute">By Darwin Camahalan</p>
         <ThemeToggle />

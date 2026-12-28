@@ -7,6 +7,7 @@ import { Download, FileJson, Plus } from 'lucide-react'
 import { Button, buttonStyles } from '@/components/ui/button'
 import { EmptyState } from '@/components/ui/empty-state'
 import { Ledger } from '@/components/ui/ledger'
+import { ModeBadge } from '@/components/ui/mode-badge'
 import { PageHeader } from '@/components/ui/page-header'
 import { StateTag } from '@/components/ui/state-tag'
 import { Tabs, type TabItem } from '@/components/ui/tabs'
@@ -57,6 +58,7 @@ export function ResultsPage() {
         lead={
           <span className="flex flex-wrap items-center gap-x-4 gap-y-1">
             {run.states.map((s) => <StateTag key={s} state={s} />)}
+            <ModeBadge mode={run.mode} cached={run.cached} />
             <span className="text-sm text-mute">{formatDuration(run.durationMs)} · {run.apiCalls} API calls</span>
             {!isLatest && <Link href="/results" className="text-sm font-medium text-ink underline underline-offset-4">Go to latest</Link>}
           </span>

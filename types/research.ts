@@ -6,6 +6,9 @@
 
 import type { USState } from './casino/states'
 
+/** demo: replays the recorded sample dataset. live: researched with OpenAI. */
+export type ResearchMode = 'demo' | 'live'
+
 export type OfferFamily = 'welcome' | 'deposit' | 'spins' | 'nodeposit' | 'reload' | 'loyalty'
 
 export interface OfferTerms {
@@ -65,6 +68,9 @@ export interface RunRecord {
   limitations: string[]
   durationMs: number
   apiCalls: number
+  mode: ResearchMode
+  /** True when the result was served from the server cache. */
+  cached: boolean
 }
 
 /** A saved session as written to localStorage (shape kept from the first version of the app). */
@@ -81,6 +87,9 @@ export interface StoredRun {
   limitations?: string[]
   executionTime: number
   apiCallsMade: number
+  /** Missing in runs saved before modes existed: those all came from the sample dataset. */
+  mode?: ResearchMode
+  cached?: boolean
 }
 
 export interface StateTotals {

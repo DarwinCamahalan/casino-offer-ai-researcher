@@ -12,6 +12,8 @@ import {
   extractCasinosFromOffers,
 } from '@/lib/services/xanoService'
 
+export const dynamic = 'force-dynamic'
+
 export async function GET() {
   try {
     const xanoOffers = await fetchExistingOffers()

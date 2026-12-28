@@ -10,10 +10,11 @@ const XANO_API_URL = process.env.XANO_API_URL || 'https://xhks-nxia-vlqr.n7c.xan
 /**
  * Fetch existing offers from Xano API
  */
-export async function fetchExistingOffers(): Promise<XanoOffer[]> {
+export async function fetchExistingOffers(signal?: AbortSignal): Promise<XanoOffer[]> {
   try {
     const response = await axios.get(XANO_API_URL, {
       timeout: 30000, // 30 second timeout
+      signal,
     });
 
     if (!response.data) {

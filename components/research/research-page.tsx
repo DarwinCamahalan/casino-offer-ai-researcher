@@ -1,28 +1,31 @@
 'use client'
 
-import { AlertTriangle } from 'lucide-react'
+import { AlertTriangle, Info } from 'lucide-react'
 import { Button } from '@/components/ui/button'
 import { PageHeader } from '@/components/ui/page-header'
 import { Section } from '@/components/ui/section'
 import { useResearch } from '@/lib/hooks/use-research'
 import { useResearchForm } from '@/lib/hooks/use-research-form'
+import { useResearchStatus } from '@/lib/hooks/use-research-status'
 import { useResearchedCount } from '@/lib/hooks/use-researched-count'
 import { useRunResearch } from '@/lib/hooks/use-run-research'
 import { US_STATES } from '@/types'
 import { MemoryPanel } from './memory-panel'
+import { ModePicker } from './mode-picker'
 import { RunSheet } from './run-sheet'
 import { RunView } from './run-view'
 import { ScopeOptions } from './scope-options'
 import { StatePicker } from './state-picker'
 
 export function ResearchPage() {
-  const form = useResearchForm()
+  const { status } = useResearchStatus()
+  const form = useResearchForm(status?.liveAvailable ?? false)
   const { runs, metrics } = useResearch()
   const researched = useResearchedCount()
   const run = useRunResearch()
 
-  if (run.status === 'running' && run.request) {
-    return <RunView request={run.request} onCancel={run.cancel} />
+  if ((run.status === 'running' || run.status === 'finishing') && run.request && run.progress) {
+    return <RunView request={run.request} progress={run.progress} finishing={run.status === 'finishing'} onCancel={run.cancel} />
   }
 
   return (
@@ -40,7 +43,14 @@ export function ResearchPage() {
             <p className="font-medium">The run did not finish.</p>
             <p className="mt-0.5">{run.error}</p>
           </div>
-          <Button size="sm" variant="outline" onClick={run.dismissError}>Dismiss</Button>
+          <Button size="sm" variant="outline" onClick={run.dismiss}>Dismiss</Button>
+        </div>
+      )}
+      {run.status === 'cancelled' && (
+        <div role="status" className="anim-pop mb-6 flex items-start gap-3 rounded-xl border bg-surface p-4 text-sm">
+          <Info aria-hidden className="mt-0.5 size-4 shrink-0" />
+          <p className="flex-1"><span className="font-medium">Run cancelled.</span> The server stopped its work and nothing was saved.</p>
+          <Button size="sm" variant="outline" onClick={run.dismiss}>Dismiss</Button>
         </div>
       )}
 
@@ -69,7 +79,10 @@ export function ResearchPage() {
               ]}
             />
           </Section>
-          <Section title="3. What it remembers" delay={160}>
+          <Section title="3. How to run" note="Both modes stream every step, batch and retry as it happens." delay={120}>
+            <ModePicker mode={form.mode} onModeChange={form.setMode} useCache={form.useCache} onUseCacheChange={form.setUseCache} status={status} />
+          </Section>
+          <Section title="4. What it remembers" delay={160}>
             <MemoryPanel researched={researched} runs={runs.length} />
           </Section>
         </div>
@@ -78,6 +91,8 @@ export function ResearchPage() {
           discoverCasinos={form.discoverCasinos}
           researchOffers={form.researchOffers}
           skipped={researched}
+          mode={form.mode}
+          status={status}
           problem={form.problem}
           onStart={() => !form.problem && run.start(form.request)}
         />

@@ -11,9 +11,28 @@ import {
   REGULATORY_SOURCES,
 } from '@/types';
 
-const openai = new OpenAI({
-  apiKey: process.env.OPENAI_API_KEY,
-});
+/** The model used for research. Override with OPENAI_MODEL. */
+export const RESEARCH_MODEL = process.env.OPENAI_MODEL || 'gpt-4o';
+
+export const hasOpenAIKey = () => Boolean(process.env.OPENAI_API_KEY);
+
+let client: OpenAI | null = null;
+
+/** Created on first use, so importing this module never fails when no key is set. */
+function getClient(): OpenAI {
+  if (!process.env.OPENAI_API_KEY) {
+    throw new Error('OPENAI_API_KEY is not set. Add it to .env.local, or run in demo mode.');
+  }
+  // Retries are handled by the research pipeline, where they are visible.
+  client ??= new OpenAI({ apiKey: process.env.OPENAI_API_KEY, maxRetries: 0, timeout: 60_000 });
+  return client;
+}
+
+export interface CallOptions {
+  signal?: AbortSignal;
+  /** Throw on failure instead of returning an empty list (the pipeline retries). */
+  throwOnError?: boolean;
+}
 
 /**
  * Discover licensed casinos in a specific state using AI research
@@ -22,7 +41,8 @@ const openai = new OpenAI({
  */
 export async function discoverCasinosInState(
   state: USState,
-  excludeCasinoWebsites: string[] = []
+  excludeCasinoWebsites: string[] = [],
+  options: CallOptions = {}
 ): Promise<Casino[]> {
   const regulatorySource = REGULATORY_SOURCES.find((s) => s.state === state);
   const stateName = STATE_NAMES[state];
@@ -72,8 +92,8 @@ Important:
 - Do NOT include sports betting operators unless they also offer casino games`;
 
   try {
-    const response = await openai.chat.completions.create({
-      model: 'gpt-4o',
+    const response = await getClient().chat.completions.create({
+      model: RESEARCH_MODEL,
       messages: [
         {
           role: 'system',
@@ -86,7 +106,7 @@ Important:
       ],
       temperature: 0.3, // Lower temperature for more factual responses
       max_tokens: 2000,
-    });
+    }, { signal: options.signal });
 
     const content = response.choices[0]?.message?.content;
     if (!content) {
@@ -114,6 +134,7 @@ Important:
       source: 'AI Research - GPT-4',
     }));
   } catch (error) {
+    if (options.throwOnError) throw error;
     console.error(`Error discovering casinos in ${state}:`, error);
     return [];
   }
@@ -125,7 +146,8 @@ Important:
 export async function researchCasinoOffers(
   casinoName: string,
   state: USState,
-  website?: string
+  website?: string,
+  options: CallOptions = {}
 ): Promise<PromotionalOffer[]> {
   const stateName = STATE_NAMES[state];
   const websiteContext = website ? `Official website: ${website}` : '';
@@ -173,8 +195,8 @@ Important:
 - Be specific with amounts and requirements`;
 
   try {
-    const response = await openai.chat.completions.create({
-      model: 'gpt-4o',
+    const response = await getClient().chat.completions.create({
+      model: RESEARCH_MODEL,
       messages: [
         {
           role: 'system',
@@ -187,7 +209,7 @@ Important:
       ],
       temperature: 0.3,
       max_tokens: 1500,
-    });
+    }, { signal: options.signal });
 
     const content = response.choices[0]?.message?.content;
     if (!content) {
@@ -204,6 +226,7 @@ Important:
       source: website || offer.terms_url || undefined,
     }));
   } catch (error) {
+    if (options.throwOnError) throw error;
     console.error(`Error researching offers for ${casinoName}:`, error);
     return [];
   }
@@ -242,12 +265,15 @@ export async function batchResearchOffers(
  */
 function parseJSONResponse<T>(content: string): T {
   try {
-    // Remove markdown code blocks if present
+    // Remove markdown code blocks if present, then keep the outermost JSON array or object.
     let cleaned = content.trim();
     if (cleaned.startsWith('```')) {
       cleaned = cleaned.replace(/```json?\n?/g, '').replace(/```\n?$/g, '');
     }
-    
+    const start = cleaned.search(/[[{]/);
+    const end = Math.max(cleaned.lastIndexOf(']'), cleaned.lastIndexOf('}'));
+    if (start >= 0 && end > start) cleaned = cleaned.slice(start, end + 1);
+
     return JSON.parse(cleaned.trim());
   } catch (error) {
     console.error('Failed to parse AI response:', content);
