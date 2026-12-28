@@ -12,7 +12,19 @@ import {
 } from '@/types';
 
 /** The model used for research. Override with OPENAI_MODEL. */
-export const RESEARCH_MODEL = process.env.OPENAI_MODEL || 'gpt-4o';
+export const RESEARCH_MODEL = process.env.OPENAI_MODEL || 'gpt-6.2-sol';
+
+/**
+ * Sampling and length settings for the chosen model. Newer reasoning models
+ * (gpt-5 and later, o-series) reject `temperature` and count reasoning tokens
+ * against `max_completion_tokens`, so they get a larger budget and low effort.
+ */
+function generationParams(maxOutputTokens: number) {
+  if (/^(gpt-([5-9]|\d{2})|o\d)/.test(RESEARCH_MODEL)) {
+    return { max_completion_tokens: maxOutputTokens * 3, reasoning_effort: 'low' as const };
+  }
+  return { temperature: 0.3, max_tokens: maxOutputTokens };
+}
 
 export const hasOpenAIKey = () => Boolean(process.env.OPENAI_API_KEY);
 
@@ -104,8 +116,7 @@ Important:
           content: prompt,
         },
       ],
-      temperature: 0.3, // Lower temperature for more factual responses
-      max_tokens: 2000,
+      ...generationParams(2000),
     }, { signal: options.signal });
 
     const content = response.choices[0]?.message?.content;
@@ -207,8 +218,7 @@ Important:
           content: prompt,
         },
       ],
-      temperature: 0.3,
-      max_tokens: 1500,
+      ...generationParams(1500),
     }, { signal: options.signal });
 
     const content = response.choices[0]?.message?.content;

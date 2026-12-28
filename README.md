@@ -11,7 +11,7 @@ The app has two run modes, and every screen says which one produced a result:
 - **Demo**: replays a recorded sample run (`lib/data/mockResearchData.json`) through the same
   pipeline, with simulated latency and one simulated rate-limit error so the retry path is
   visible. No API key, no cost, and the offers are not live.
-- **Live**: calls OpenAI (default `gpt-4o`) for each state and each casino, and compares the answers
+- **Live**: calls OpenAI (default `gpt-6.2-sol`) for each state and each casino, and compares the answers
   with the existing offers database. Needs `OPENAI_API_KEY`.
 
 When no key is set the app starts in demo mode and the Live option is disabled with a note
@@ -87,7 +87,7 @@ Other scripts:
 | Name | Default | Purpose |
 | --- | --- | --- |
 | `OPENAI_API_KEY` | unset | Enables live mode. Never sent to the browser. |
-| `OPENAI_MODEL` | `gpt-4o` | Model used for research. |
+| `OPENAI_MODEL` | `gpt-6.2-sol` | Model used for research. |
 | `RESEARCH_CONCURRENCY` | `3` | Calls in flight at once. |
 | `RESEARCH_BATCH_SIZE` | `4` | Casinos per batch in the offer step. |
 | `RESEARCH_MAX_CASINOS` | `12` | Cap on casinos researched per live run. |
